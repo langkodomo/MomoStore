@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Momo Store digital goods order portal">
+  <title>Momo Store — Robux Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>MOMO<span class="brand-accent">STORE</span><small>DIGITAL GOODS</small></span></a>
+    <nav><a href="#order">Order</a><a href="#track">Track Order</a><a href="admin.html" class="admin-link">Admin</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><i></i> PREMIUM DIGITAL STORE</div>
+        <h1>LEVEL UP<br><span>YOUR GAME.</span></h1>
+        <p>Fast, clear and secure order handling. Choose your Robux amount and submit your order in a few steps.</p>
+        <a class="button button-primary" href="#order">Create an order <b>↗</b></a>
+        <div class="trust-row"><span>✦ Manual verification</span><span>✦ Order tracking</span><span>✦ Customer support</span></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="robux-coin">R$</div><div class="float-tag tag-top">DIGITAL<br>DELIVERY</div><div class="float-tag tag-bottom">MOMO<br>STORE</div></div>
+    </section>
+    <section class="section-head" id="order"><div><div class="eyebrow">01 / CHECKOUT</div><h2>Create your order</h2><p>Enter your Roblox username and preferred amount.</p></div><div class="live-pill"><i></i> ORDER PORTAL OPEN</div></section>
+    <section class="checkout-grid">
+      <form class="panel order-panel" id="orderForm">
+        <label for="username">Roblox username</label><input id="username" name="username" placeholder="Your exact Roblox username" minlength="3" maxlength="40" required>
+        <div class="label-row"><label for="amount">Robux quantity</label><span>Custom amount</span></div>
+        <div class="amount-input"><span>R$</span><input id="amount" name="amount" type="number" min="10" max="100000" step="1" value="400" required></div>
+        <div class="quick-amounts"><button type="button" data-amount="400">400</button><button type="button" data-amount="800">800</button><button type="button" data-amount="1700">1,700</button><button type="button" data-amount="4500">4,500</button></div>
+        <label for="currency">Display currency</label><select id="currency"><option value="USD">USD ($)</option><option value="KHR">KHR (៛)</option></select>
+        <label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>ABA KHQR</option><option>ACLEDA KHQR</option><option>Wing KHQR</option></select>
+        <div class="price-box"><div><span>Estimated total</span><small id="rateHint">Price set by store admin</small></div><strong id="total">$4.00</strong></div>
+        <label class="checkline"><input type="checkbox" required><span>I confirm the Roblox username and quantity are correct. I understand delivery is handled manually.</span></label>
+        <button class="button button-primary full" type="submit">Continue to payment <b>→</b></button>
+        <p class="fineprint">Never share your Roblox password, 2-step verification code, or recovery code.</p>
+      </form>
+      <aside class="panel side-panel"><div class="side-icon">✧</div><h3>Simple. Clear. Tracked.</h3><p>Your order receives a unique ID. Submit payment proof, then check its progress any time.</p><div class="step"><b>01</b><span><strong>Create order</strong><small>Choose username and quantity.</small></span></div><div class="step"><b>02</b><span><strong>Pay & submit proof</strong><small>Admin checks the payment manually.</small></span></div><div class="step"><b>03</b><span><strong>Delivery update</strong><small>Follow the order status online.</small></span></div><div class="notice" id="storeNotice">Loading store notice…</div></aside>
+    </section>
+    <section class="section-head track-head" id="track"><div><div class="eyebrow">02 / ORDER STATUS</div><h2>Track your order</h2><p>Use the Order ID you received at checkout.</p></div></section>
+    <section class="panel track-panel"><form id="trackForm"><input id="trackCode" placeholder="Example: MM..." required><button class="button button-outline">Find order</button></form><div id="trackResult" class="track-result"></div></section>
+    <footer><a class="brand small-brand" href="#"><span class="brand-mark">M</span><span>MOMO<span class="brand-accent">STORE</span></span></a><span>© <span id="year"></span> Momo Store. All rights reserved.</span><span>Secure checkout · Manual fulfillment</span></footer>
+  </main>
+  <div class="modal-backdrop" id="paymentModal" hidden><div class="modal panel"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">ORDER CREATED</div><h2>Complete payment</h2><p class="muted">Save this Order ID. Pay using the selected method and upload a screenshot for review.</p><div class="order-code" id="newOrderCode"></div><div class="price-box"><span>Amount due</span><strong id="modalTotal"></strong></div><div id="qrWrap" class="qr-wrap"></div><form id="proofForm"><label>Payment reference (optional)</label><input name="reference" maxlength="100" placeholder="Transaction/reference number"><label>Payment screenshot</label><input name="proof" type="file" accept="image/png,image/jpeg,image/webp" required><button class="button button-primary full">Submit payment proof</button></form><p id="proofMessage" class="fineprint"></p></div></div>
+  <script src="app.js" defer></script>
+</body></html>
